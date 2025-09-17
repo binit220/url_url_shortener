@@ -10,7 +10,7 @@ class Url < ApplicationRecord
 
   def generate_short_code
     loop do
-      self.short_code = SecureRandom.urlsafe_base64(6)
+      self.short_code = SecureRandom.urlsafe_base64(4)[0,6]
       break unless Url.exists?(short_code: short_code)
     end
   end
@@ -18,8 +18,8 @@ class Url < ApplicationRecord
   def add_protocol_if_missing
     return if long_url.blank?
 
-    unless original_url.match?(/\Ahttps?:\/\//)
-			self.original_url = "https://#{long_url}"
-		end
+    unless long_url.match?(/\Ahttps?:\/\//)
+      self.long_url = "https://#{long_url}"
+    end
   end
 end

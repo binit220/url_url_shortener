@@ -1,0 +1,12 @@
+<h1>Short URL Preview</h1>
+
+<p>
+  <strong>Long URL:</strong><br>
+  <%= link_to @url.long_url, @url.long_url, target: "_blank", rel: "noopener" %>
+</p>
+
+<p>
+  <strong>Your Short URL:</strong><br>
+  <% short_full = "#{request.base_url}#{short_path(@url.short_code)}" %>
+  <%= link_to short_full, short_full, target: "_blank", rel: "noopener" %>
+</p>
