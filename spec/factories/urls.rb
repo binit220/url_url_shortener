@@ -1,0 +1,6 @@
+FactoryBot.define do
+  factory :url do
+    long_url { "MyString" }
+    short_code { "MyString" }
+  end
+end
