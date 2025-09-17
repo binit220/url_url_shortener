@@ -10,7 +10,15 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2025_09_17_114755) do
+ActiveRecord::Schema[7.1].define(version: 2025_09_17_183607) do
+  create_table "api_keys", force: :cascade do |t|
+    t.string "name"
+    t.string "token"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["token"], name: "index_api_keys_on_token"
+  end
+
   create_table "urls", force: :cascade do |t|
     t.string "long_url"
     t.string "short_code"
